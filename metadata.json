@@ -1,0 +1,6 @@
+{
+  "name": "A Little Surprise for Vontey",
+  "description": "A romantic interactive New Year 2027 letter and keepsake website made for Vontey.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

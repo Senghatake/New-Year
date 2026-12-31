@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>A Little Surprise for Vontey</title>
+    <meta
+      name="description"
+      content="A romantic interactive New Year 2027 letter and keepsake website made for Vontey."
+    />
+    <meta property="og:title" content="A Little Surprise for Vontey" />
+    <meta
+      property="og:description"
+      content="A romantic interactive New Year 2027 letter and keepsake website made for Vontey."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#4A1025" />
+
+    <!-- Elegant Google Fonts: Cormorant Garamond (Serif Headings) + Plus Jakarta Sans (Modern Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="intro-active">
+    <!-- Ambient floating stars, rose petals, and heart bursts -->
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+    <div id="petal-layer" class="petal-layer" aria-hidden="true"></div>
+    <div id="heart-burst-layer" class="heart-burst-layer" aria-hidden="true"></div>
+
+    <!-- ================================================================
+         OPENING SCREEN
+         ================================================================ -->
+    <section id="intro-screen" class="intro-screen" aria-label="Opening surprise greeting">
+      <div class="intro-bg">
+        <img
+          src="./src/assets/images/hero_burgundy_velvet_1798687150425.jpg"
+          alt=""
+          class="intro-bg-image"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        />
+        <div class="intro-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="intro-content">
+        <div class="glow-heart-wrap" aria-hidden="true">
+          <div class="glow-heart-halo"></div>
+          <svg class="glow-heart" viewBox="0 0 64 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M32 54.5C32 54.5 6 38.6 6 19.6C6 11.4 12.4 5 20.4 5C25.2 5 29.4 7.4 32 11.2C34.6 7.4 38.8 5 43.6 5C51.6 5 58 11.4 58 19.6C58 38.6 32 54.5 32 54.5Z"
+              fill="url(#heartGrad)"
+              stroke="rgba(255, 247, 240, 0.55)"
+              stroke-width="1"
+            />
+            <defs>
+              <linearGradient id="heartGrad" x1="12" y1="6" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F8DDE5" />
+                <stop offset="48%" stop-color="#E8A0B4" />
+                <stop offset="100%" stop-color="#A63457" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <p class="intro-date">New Year 2027 &nbsp;&middot;&nbsp; A Private Gift</p>
+        <h1 class="intro-title">Hey, my beautiful girl...</h1>
+        <p class="intro-subtitle">Someone has prepared a little surprise for you.</p>
+
+        <button id="open-surprise-btn" class="btn-primary intro-cta" type="button">
+          <span>Open Your Surprise</span>
+          <span class="btn-heart" aria-hidden="true">&#10084;&#65039;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         MAIN EXPERIENCE
+         ================================================================ -->
+    <div id="main-experience" class="main-experience" hidden>
+      <!-- Clean 3-zone top navigation bar -->
+      <header class="site-header" id="site-header">
+        <a href="#letter" class="brand-wordmark">For Vontey</a>
+
+        <nav class="site-nav" aria-label="Page sections">
+          <a href="#letter">The Letter</a>
+          <a href="#dreams">Our Dreams</a>
+          <a href="#wish">2027 Wish</a>
+          <a href="#finale">Final Surprise</a>
+          <a href="#keepsake">QR Keepsake</a>
+        </nav>
+
+        <button
+          id="music-toggle"
+          class="music-btn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Play background music"
+        >
+          <svg class="icon-music-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+          <svg class="icon-music-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <rect x="6" y="4" width="4" height="16" rx="1" />
+            <rect x="14" y="4" width="4" height="16" rx="1" />
+          </svg>
+          <span id="music-label">Play Music</span>
+        </button>
+      </header>
+
+      <main>
+        <!-- ============================================================
+             HERO WELCOME BAND
+             ============================================================ -->
+        <section class="hero-band" id="top">
+          <div class="hero-backdrop" aria-hidden="true">
+            <img
+              src="./src/assets/images/hero_burgundy_velvet_1798687150425.jpg"
+              alt=""
+              class="hero-backdrop-img"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'"
+            />
+            <div class="hero-backdrop-scrim"></div>
+          </div>
+
+          <div class="container hero-inner">
+            <p class="eyebrow">December 31, 2026 &nbsp;&middot;&nbsp; Welcoming 2027</p>
+            <h2 class="hero-heading">Happy New Year, my princess</h2>
+            <p class="hero-lead">
+              A quiet letter written just for you, filled with gratitude for every laugh in 2026
+              and every dream waiting for us in the year ahead.
+            </p>
+            <div class="hero-actions">
+              <a href="#letter" class="btn-primary">Read Your Letter</a>
+              <button id="send-hearts-hero" class="btn-ghost" type="button">Send Floating Hearts</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION: ROMANTIC ENVELOPE & LETTER EXPERIENCE
+             ============================================================ -->
+        <section class="section letter-section" id="letter" aria-labelledby="letter-heading">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">01 &nbsp;&middot;&nbsp; A Private Letter</p>
+              <h2 id="letter-heading" class="section-title">Sealed With All My Love</h2>
+              <p class="section-subtitle" id="envelope-instruction">
+                Tap the envelope below to break the wax seal and open your New Year letter.
+              </p>
+            </div>
+
+            <!-- Interactive 3D Envelope -->
+            <div class="envelope-stage">
+              <button
+                id="envelope-trigger"
+                class="envelope"
+                type="button"
+                aria-expanded="false"
+                aria-controls="letter-paper-wrapper"
+                aria-label="Open romantic letter envelope"
+              >
+                <span class="envelope-back" aria-hidden="true"></span>
+
+                <!-- Letter card peeking out smoothly as envelope opens -->
+                <span class="envelope-slip" aria-hidden="true">
+                  <span class="slip-line slip-title">For My Princess</span>
+                  <span class="slip-line">As 2026 comes to an end...</span>
+                  <span class="slip-line short"></span>
+                  <span class="slip-line shorter"></span>
+                </span>
+
+                <span class="envelope-pocket-left" aria-hidden="true"></span>
+                <span class="envelope-pocket-right" aria-hidden="true"></span>
+                <span class="envelope-pocket-bottom" aria-hidden="true"></span>
+
+                <span class="envelope-flap" aria-hidden="true">
+                  <span class="envelope-flap-inner"></span>
+                </span>
+
+                <span class="wax-seal" aria-hidden="true">
+                  <span class="wax-seal-monogram">ST</span>
+                </span>
+              </button>
+
+              <div class="envelope-controls">
+                <button id="toggle-envelope-btn" class="btn-secondary" type="button">
+                  Open Envelope
+                </button>
+                <button id="skip-animation-btn" class="btn-text" type="button" hidden>
+                  Show full letter
+                </button>
+              </div>
+            </div>
+
+            <!-- Expanded Full Letter Stationery Sheet -->
+            <div id="letter-paper-wrapper" class="letter-paper-wrapper" hidden>
+              <article class="letter-paper" aria-label="New Year letter to Vontey">
+                <div class="letter-ornament top" aria-hidden="true">
+                  <span class="ornament-line"></span>
+                  <svg width="16" height="15" viewBox="0 0 24 22" fill="currentColor">
+                    <path d="M12 21S1.5 14.3 1.5 7C1.5 3.6 4.1 1 7.4 1c2 0 3.7 1 4.6 2.6C12.9 2 14.6 1 16.6 1 19.9 1 22.5 3.6 22.5 7 22.5 14.3 12 21 12 21z" />
+                  </svg>
+                  <span class="ornament-line"></span>
+                </div>
+
+                <p class="letter-meta">New Year&rsquo;s Eve &nbsp;&middot;&nbsp; Written for Vontey</p>
+
+                <div id="letter-content" class="letter-content"></div>
+
+                <div class="letter-ornament bottom" aria-hidden="true">
+                  <span class="ornament-line"></span>
+                  <span class="ornament-date">2026 &mdash; 2027</span>
+                  <span class="ornament-line"></span>
+                </div>
+
+                <div class="letter-footer-actions">
+                  <button id="reread-letter-btn" class="btn-text" type="button">
+                    Replay letter animation
+                  </button>
+                  <a href="#dreams" class="btn-secondary-dark">Continue to Our Dreams</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION A: OUR LITTLE DREAMS
+             ============================================================ -->
+        <section class="section dreams-section" id="dreams" aria-labelledby="dreams-heading">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">02 &nbsp;&middot;&nbsp; Looking Ahead</p>
+              <h2 id="dreams-heading" class="section-title">Our Little Dreams</h2>
+              <p class="section-subtitle">
+                Quiet promises and simple wishes I want to share with you throughout 2027.
+              </p>
+            </div>
+
+            <div class="dreams-grid">
+              <!-- Dream 1: Photo card -->
+              <article class="dream-card dream-card-wide">
+                <div class="dream-media">
+                  <img
+                    src="./src/assets/images/dream_evening_date_1798687149793.jpg"
+                    alt="Warm candlelit dinner table with blush garden roses and burgundy linen"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    onerror="this.parentElement.classList.add('media-fallback'); this.style.display='none'"
+                  />
+                  <div class="media-scrim" aria-hidden="true"></div>
+                </div>
+                <div class="dream-body">
+                  <span class="dream-index">01</span>
+                  <h3 class="dream-title">More dates together.</h3>
+                  <p class="dream-copy">
+                    Slow evenings across a quiet table, late-night dessert runs, and unhurried
+                    conversations where time forgets to rush.
+                  </p>
+                  <button class="dream-wish-btn" type="button" data-wish-label="More dates together">
+                    <span class="wish-heart" aria-hidden="true">&#9825;</span>
+                    <span class="wish-text">Keep this wish</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Dream 2: Typographic editorial plate -->
+              <article class="dream-card dream-card-editorial dream-tone-cream">
+                <div class="editorial-mark" aria-hidden="true">
+                  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1">
+                    <circle cx="20" cy="20" r="16" stroke-opacity="0.35" />
+                    <path d="M20 9v22M9 20h22" stroke-opacity="0.35" />
+                    <path d="M20 26.5s-6.5-4.1-6.5-8.4c0-2.1 1.6-3.7 3.6-3.7 1.3 0 2.3.7 2.9 1.7.6-1 1.6-1.7 2.9-1.7 2 0 3.6 1.6 3.6 3.7 0 4.3-6.5 8.4-6.5 8.4z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" />
+                  </svg>
+                </div>
+                <div class="dream-body">
+                  <span class="dream-index">02</span>
+                  <h3 class="dream-title">More beautiful memories.</h3>
+                  <p class="dream-copy">
+                    More blurry happy photos, spontaneous giggles, ordinary days made golden just by
+                    spending them beside you.
+                  </p>
+                  <button class="dream-wish-btn dark-ink" type="button" data-wish-label="More beautiful memories">
+                    <span class="wish-heart" aria-hidden="true">&#9825;</span>
+                    <span class="wish-text">Keep this wish</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Dream 3: Photo card -->
+              <article class="dream-card">
+                <div class="dream-media">
+                  <img
+                    src="./src/assets/images/dream_travel_sunset_1798687150495.jpg"
+                    alt="Peaceful coastal terrace glowing in rose-pink and champagne gold sunset light"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    onerror="this.parentElement.classList.add('media-fallback'); this.style.display='none'"
+                  />
+                  <div class="media-scrim" aria-hidden="true"></div>
+                </div>
+                <div class="dream-body">
+                  <span class="dream-index">03</span>
+                  <h3 class="dream-title">Travelling together.</h3>
+                  <p class="dream-copy">
+                    New cities, gentle seaside sunsets, shared playlists on the road, and watching
+                    unfamiliar horizons with your hand in mine.
+                  </p>
+                  <button class="dream-wish-btn" type="button" data-wish-label="Travelling together">
+                    <span class="wish-heart" aria-hidden="true">&#9825;</span>
+                    <span class="wish-text">Keep this wish</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Dream 4: Photo card -->
+              <article class="dream-card">
+                <div class="dream-media">
+                  <img
+                    src="./src/assets/images/dream_winter_snow_1798687150286.jpg"
+                    alt="Two warm mugs of tea on a wooden windowsill looking out at gentle falling snow"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    onerror="this.parentElement.classList.add('media-fallback'); this.style.display='none'"
+                  />
+                  <div class="media-scrim" aria-hidden="true"></div>
+                </div>
+                <div class="dream-body">
+                  <span class="dream-index">04</span>
+                  <h3 class="dream-title">Watching the snow fall together.</h3>
+                  <p class="dream-copy">
+                    Quiet winter mornings, warm mugs held between cold hands, soft light through the
+                    window, and snow drifting down outside.
+                  </p>
+                  <button class="dream-wish-btn" type="button" data-wish-label="Watching the snow fall together">
+                    <span class="wish-heart" aria-hidden="true">&#9825;</span>
+                    <span class="wish-text">Keep this wish</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Dream 5: Deep burgundy typographic editorial plate -->
+              <article class="dream-card dream-card-wide dream-card-editorial dream-tone-burgundy">
+                <div class="editorial-mark gold" aria-hidden="true">
+                  <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1">
+                    <circle cx="17" cy="22" r="10" stroke-opacity="0.7" />
+                    <circle cx="27" cy="22" r="10" stroke-opacity="0.7" />
+                  </svg>
+                </div>
+                <div class="dream-body">
+                  <span class="dream-index">05</span>
+                  <h3 class="dream-title">Growing together and supporting each other.</h3>
+                  <p class="dream-copy">
+                    Cheering loudest for your studies, your dreams, and your quiet victories. Always
+                    learning how to love you gently, patiently, and better every season.
+                  </p>
+                  <button class="dream-wish-btn" type="button" data-wish-label="Growing together and supporting each other">
+                    <span class="wish-heart" aria-hidden="true">&#9825;</span>
+                    <span class="wish-text">Keep this wish</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <p class="wish-counter" id="wish-counter" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION B: A NEW YEAR WISH
+             ============================================================ -->
+        <section class="section wish-section" id="wish" aria-labelledby="wish-heading">
+          <div class="container wish-inner">
+            <p class="eyebrow dark-eyebrow">03 &nbsp;&middot;&nbsp; A New Year Wish</p>
+            <div class="wish-rule" aria-hidden="true"></div>
+            <h2 id="wish-heading" class="wish-statement">
+              &ldquo;365 new days, 365 new chances to love you.&rdquo;
+            </h2>
+            <p class="wish-caption">
+              January 1, 2027 &nbsp;&middot;&nbsp; For every morning, afternoon, and quiet night ahead
+            </p>
+            <button id="shower-hearts-btn" class="btn-secondary-dark" type="button">
+              Send a Shower of Hearts
+            </button>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION C: FINAL SURPRISE & ROMANTIC FIREWORKS
+             ============================================================ -->
+        <section class="section finale-section" id="finale" aria-labelledby="finale-heading">
+          <canvas id="fireworks-canvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+
+          <div class="container finale-inner">
+            <p class="eyebrow">04 &nbsp;&middot;&nbsp; Before You Go</p>
+            <h2 id="finale-heading" class="finale-prompt">One last thing, Vontey...</h2>
+
+            <button id="reveal-finale-btn" class="btn-primary finale-trigger" type="button">
+              Reveal My Message
+            </button>
+
+            <div id="finale-reveal" class="finale-reveal" hidden>
+              <p class="finale-love">I LOVE YOU <span aria-hidden="true">&#10084;&#65039;</span></p>
+              <p class="finale-message">Thank you for being my favorite part of life.</p>
+              <p class="finale-signature">Signed: Seng (ST)</p>
+
+              <div class="finale-actions">
+                <button id="more-fireworks-btn" class="btn-secondary" type="button">
+                  Launch More Fireworks
+                </button>
+                <button id="replay-btn" class="btn-ghost" type="button">
+                  Replay Surprise
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             QR CODE KEEPSAKE & DEPLOYMENT LINK
+             ============================================================ -->
+        <section class="section keepsake-section" id="keepsake" aria-labelledby="keepsake-heading">
+          <div class="container">
+            <div class="keepsake-layout">
+              <div class="keepsake-copy">
+                <p class="eyebrow dark-eyebrow">Keepsake &nbsp;&middot;&nbsp; Shareable Link</p>
+                <h2 id="keepsake-heading" class="keepsake-title">Scan to Keep This Moment</h2>
+                <p class="keepsake-text">
+                  Save or print this QR code card so Vontey can always reopen her New Year 2027
+                  letter straight from her phone. After publishing to GitHub Pages, paste your live
+                  URL below and download the high-resolution PNG.
+                </p>
+
+                <div class="qr-form">
+                  <label for="qr-url-input" class="qr-label">Published Website URL</label>
+                  <div class="qr-input-row">
+                    <input
+                      id="qr-url-input"
+                      type="url"
+                      class="qr-input"
+                      spellcheck="false"
+                      autocomplete="off"
+                      placeholder="https://yourusername.github.io/for-vontey-2027/"
+                    />
+                    <button id="update-qr-btn" class="btn-secondary-dark" type="button">
+                      Update QR
+                    </button>
+                  </div>
+
+                  <p id="qr-placeholder-note" class="qr-note">
+                    Currently using a placeholder URL. Replace it with your published GitHub Pages
+                    link or tap &ldquo;Use Current URL&rdquo; after deploying.
+                  </p>
+
+                  <div class="qr-actions">
+                    <button id="use-current-url-btn" class="btn-outline-dark" type="button">
+                      Use Current URL
+                    </button>
+                    <button id="download-qr-btn" class="btn-burgundy" type="button">
+                      Download High-Res QR
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="keepsake-card">
+                <div class="qr-canvas-frame">
+                  <canvas
+                    id="qr-canvas"
+                    width="320"
+                    height="320"
+                    role="img"
+                    aria-label="QR code pointing to Vontey's New Year 2027 website"
+                  ></canvas>
+                </div>
+                <p class="qr-card-caption">For Vontey &nbsp;&middot;&nbsp; New Year 2027</p>
+                <p id="qr-url-display" class="qr-url-display"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <p class="footer-note">Made with love by Seng (ST) for Vontey &nbsp;&middot;&nbsp; New Year 2027</p>
+          <a href="#top" class="footer-link">Back to top</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
